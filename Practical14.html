@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Daily Chronicle - Responsive News Portal</title>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      /* Relative root font size scaling smoothly with viewport width */
+      font-size: clamp(15px, 1.2vw, 17px);
+    }
+
+    body {
+      font-family: Georgia, serif;
+      background-color: #f8f9fa;
+      color: #1a1a1a;
+      line-height: 1.6;
+      min-height: 100vh; /* Viewport height */
+    }
+
+    /* Mobile-First Base (< 600px) */
+    header {
+      background-color: #111827;
+      color: #ffffff;
+      padding: 3vh 4vw; /* Viewport units */
+      border-bottom: 0.25rem solid #dc2626;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    header h1 {
+      font-size: 1.6rem;
+      text-transform: uppercase;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1rem;
+      font-family: Arial, sans-serif;
+      font-size: 0.9rem;
+    }
+
+    nav a {
+      color: #f3f4f6;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    main {
+      width: 92vw; /* Viewport width */
+      max-width: 70rem; /* Relative rem unit */
+      margin: 1.5rem auto;
+      display: grid;
+      grid-template-columns: 1fr; /* 1 column on mobile */
+      gap: 1.5rem;
+    }
+
+    .card {
+      background-color: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 0.5rem;
+      padding: 1.25rem;
+    }
+
+    .hero-banner {
+      height: 22vh;
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: #ffffff;
+      padding: 1rem;
+      border-radius: 0.35rem;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: flex-end;
+      font-family: Arial, sans-serif;
+      font-weight: bold;
+    }
+
+    .tag {
+      display: inline-block;
+      font-family: Arial, sans-serif;
+      font-size: 0.75em; /* Relative em unit */
+      background-color: #dc2626;
+      color: #ffffff;
+      padding: 0.2em 0.6em;
+      border-radius: 0.25em;
+      margin-bottom: 0.5rem;
+    }
+
+    .news-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .sidebar ul {
+      list-style: none;
+      margin-top: 0.75rem;
+    }
+
+    .sidebar li {
+      padding: 0.5rem 0;
+      border-bottom: 1px solid #f3f4f6;
+      font-size: 0.95rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.25rem;
+      font-family: Arial, sans-serif;
+      font-size: 0.85rem;
+      color: #6b7280;
+    }
+
+    /* Tablet Breakpoint (min-width: 600px / 37.5em) */
+    @media (min-width: 37.5em) {
+      header {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .news-grid {
+        grid-template-columns: repeat(2, 1fr); /* 2 columns on tablet */
+      }
+    }
+
+    /* Desktop Breakpoint (min-width: 992px / 62em) */
+    @media (min-width: 62em) {
+      main {
+        grid-template-columns: 2.2fr 1fr; /* Main feed + sidebar on desktop */
+      }
+
+      .hero-banner {
+        height: 28vh;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>The Daily Chronicle</h1>
+    <nav>
+      <ul>
+        <li><a href="#top">Top</a></li>
+        <li><a href="#tech">Tech</a></li>
+        <li><a href="#campus">Campus</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="top">
+    <div>
+      <!-- Lead Story -->
+      <article class="card">
+        <div class="hero-banner">Cover Story &bull; Clean Energy</div>
+        <span class="tag">Breaking</span>
+        <h2>Solar Microgrids Power Regional Data Centers Across Northern India</h2>
+        <p>New campus-level solar arrays are cutting peak electricity loads by 40% while serving as live testbeds for engineering students.</p>
+      </article>
+
+      <!-- Secondary Stories -->
+      <section class="news-grid">
+        <article class="card" id="tech">
+          <span class="tag">Tech</span>
+          <h3>Open-Source Compilers Add WebAssembly Debugging</h3>
+          <p>Developers can now inspect memory frames directly inside browser developer tools.</p>
+        </article>
+
+        <article class="card" id="campus">
+          <span class="tag">Campus</span>
+          <h3>First-Year Hackathons Focus on Web Accessibility</h3>
+          <p>Student teams are building screen-reader-friendly civic and educational tools.</p>
+        </article>
+      </section>
+    </div>
+
+    <!-- Trending Sidebar -->
+    <aside class="card sidebar">
+      <h3>Most Read</h3>
+      <ul>
+        <li>01. Quantum-safe encryption rolls out across banking APIs</li>
+        <li>02. Five Git workflows every CS student should know</li>
+        <li>03. ISRO opens student satellite payload applications</li>
+      </ul>
+    </aside>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 The Daily Chronicle</p>
+  </footer>
+
+</body>
+</html>

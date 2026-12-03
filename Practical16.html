@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechNova Lab - CSS Transforms, Transitions &amp; Animations</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #0f172a;
+      color: #f8fafc;
+      line-height: 1.5;
+      padding: 24px;
+    }
+
+    /* Keyframe Animations */
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-6px); }
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    /* Header & Floating Badge */
+    header {
+      text-align: center;
+      margin-bottom: 36px;
+      animation: fadeSlideUp 0.7s ease-out;
+    }
+
+    .badge {
+      display: inline-block;
+      background-color: #1e293b;
+      color: #38bdf8;
+      padding: 5px 14px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: bold;
+      margin-bottom: 12px;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+
+    /* Button Transform & Transition */
+    .btn {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 10px 22px;
+      background-color: #0284c7;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: bold;
+      border-radius: 6px;
+      transition: transform 0.25s ease, background-color 0.25s ease;
+    }
+
+    .btn:hover {
+      background-color: #0369a1;
+      transform: translateY(-3px) scale(1.04);
+    }
+
+    .btn:active {
+      transform: scale(0.96);
+    }
+
+    /* Cards Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background-color: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      overflow: hidden;
+      animation: fadeSlideUp 0.8s ease-out;
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      border-color: #38bdf8;
+    }
+
+    /* Image Zoom & Rotate Transform */
+    .img-box {
+      height: 160px;
+      overflow: hidden;
+    }
+
+    .img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .card:hover .img-box img {
+      transform: scale(1.1) rotate(1.5deg);
+    }
+
+    .card-content {
+      padding: 16px;
+    }
+
+    .card-content h2 {
+      font-size: 1.15rem;
+      color: #38bdf8;
+      margin-bottom: 6px;
+    }
+
+    .card-content p {
+      font-size: 0.9rem;
+      color: #cbd5e1;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <span class="badge">CUIET Student Lab 2026</span>
+      <h1>Interactive Web Showcase</h1>
+      <p>Hover over buttons and cards to see smooth CSS transforms and transitions.</p>
+      <a href="#projects" class="btn">Explore Builds &rarr;</a>
+    </header>
+
+    <main class="grid" id="projects">
+      <article class="card">
+        <div class="img-box">
+          <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=600" alt="Circuit board">
+        </div>
+        <div class="card-content">
+          <h2>Smart Energy Monitor</h2>
+          <p>Real-time classroom power tracking using ESP32 sensors and live dashboards.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="img-box">
+          <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=600" alt="Source code on screen">
+        </div>
+        <div class="card-content">
+          <h2>Algorithm Visualizer</h2>
+          <p>Interactive sorting and pathfinding tool built with HTML, CSS, and JavaScript.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="img-box">
+          <img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=600" alt="Autonomous robot">
+        </div>
+        <div class="card-content">
+          <h2>Autonomous Line Rover</h2>
+          <p>Infrared-guided rover programmed in C++ to navigate obstacle tracks smoothly.</p>
+        </div>
+      </article>
+    </main>
+  </div>
+
+</body>
+</html>

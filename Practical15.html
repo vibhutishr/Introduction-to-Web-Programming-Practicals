@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CodeSprint 2026 - CSS Pseudo-Classes &amp; Pseudo-Elements</title>
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f4f6fb;
+      color: #1e293b;
+      line-height: 1.6;
+      padding: 24px;
+    }
+
+    /* ::selection pseudo-element styles highlighted text */
+    ::selection {
+      background-color: #4f46e5;
+      color: #ffffff;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    /* =================================================================
+       1. HEADER WITH DECORATIVE ::before & ::after ACCENTS
+       ================================================================= */
+    header {
+      background-color: #1e1b4b;
+      color: #ffffff;
+      padding: 32px 24px;
+      border-radius: 12px;
+      text-align: center;
+      margin-bottom: 24px;
+      position: relative;
+    }
+
+    /* Inserts a functional "LIVE" status badge before the title */
+    header h1::before {
+      content: "LIVE ";
+      display: inline-block;
+      background-color: #ef4444;
+      color: #ffffff;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      padding: 3px 8px;
+      border-radius: 4px;
+      vertical-align: middle;
+      margin-right: 10px;
+    }
+
+    /* Inserts a decorative bottom accent line after the subtitle */
+    header p::after {
+      content: "";
+      display: block;
+      width: 64px;
+      height: 4px;
+      background-color: #818cf8;
+      margin: 14px auto 0 auto;
+      border-radius: 2px;
+    }
+
+    /* =================================================================
+       2. NAVIGATION LINKS (:hover, :focus-visible, ::after underline)
+       ================================================================= */
+    nav {
+      margin-bottom: 24px;
+      text-align: center;
+    }
+
+    nav a {
+      position: relative;
+      display: inline-block;
+      margin: 0 14px;
+      padding: 6px 2px;
+      color: #312e81;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    /* Animated underline generated purely via ::after */
+    nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background-color: #4f46e5;
+      transition: width 0.25s ease;
+    }
+
+    nav a:hover::after,
+    nav a:focus-visible::after {
+      width: 100%;
+    }
+
+    nav a:focus-visible {
+      outline: 2px solid #4f46e5;
+      outline-offset: 4px;
+      border-radius: 3px;
+    }
+
+    /* =================================================================
+       3. CARDS & STRUCTURAL PSEUDO-CLASSES (:first-child, :nth-child)
+       ================================================================= */
+    .card {
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+
+    .card h2 {
+      color: #1e1b4b;
+      margin-bottom: 12px;
+      font-size: 1.35rem;
+    }
+
+    /* Drop-cap styling on the first letter of the intro paragraph */
+    .intro-text::first-letter {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: #4f46e5;
+      float: left;
+      line-height: 1;
+      margin-right: 8px;
+    }
+
+    /* Custom checklist markers inserted using ::before */
+    .rules-list {
+      list-style: none;
+      margin-top: 10px;
+    }
+
+    .rules-list li {
+      padding: 8px 12px;
+      border-radius: 6px;
+    }
+
+    /* Zebra striping using :nth-child(odd) */
+    .rules-list li:nth-child(odd) {
+      background-color: #f8fafc;
+    }
+
+    /* Functional checkmark prefix added without extra HTML */
+    .rules-list li::before {
+      content: "✔ ";
+      color: #16a34a;
+      font-weight: bold;
+      margin-right: 6px;
+    }
+
+    /* Highlights the first rule using :first-child */
+    .rules-list li:first-child {
+      font-weight: 600;
+      color: #1e1b4b;
+    }
+
+    /* =================================================================
+       4. QUOTE BLOCK WITH DECORATIVE QUOTATION MARKS
+       ================================================================= */
+    blockquote {
+      background-color: #eef2ff;
+      border-left: 4px solid #4f46e5;
+      padding: 16px 20px;
+      border-radius: 0 8px 8px 0;
+      font-style: italic;
+      color: #312e81;
+      margin: 16px 0;
+    }
+
+    blockquote::before {
+      content: "“";
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: #4f46e5;
+      line-height: 0;
+      margin-right: 4px;
+    }
+
+    blockquote::after {
+      content: "”";
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: #4f46e5;
+      line-height: 0;
+      margin-left: 4px;
+    }
+
+    /* =================================================================
+       5. EXTERNAL LINKS & INTERACTIVE BUTTON (:hover, :active, :not)
+       ================================================================= */
+    /* Automatically appends an external arrow to https links */
+    a[href^="https"]::after {
+      content: " ↗";
+      font-size: 0.85em;
+    }
+
+    .register-btn {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 10px 22px;
+      background-color: #4f46e5;
+      color: #ffffff;
+      font-weight: 700;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.1s ease;
+    }
+
+    .register-btn::after {
+      content: " →";
+    }
+
+    .register-btn:hover {
+      background-color: #4338ca;
+    }
+
+    .register-btn:active {
+      transform: scale(0.98);
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.85rem;
+      color: #64748b;
+      margin-top: 24px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <h1>CodeSprint 2026</h1>
+      <p>Annual First-Year Algorithmic &amp; Web Design Challenge</p>
+    </header>
+
+    <nav aria-label="Event Navigation">
+      <a href="#about">Overview</a>
+      <a href="#guidelines">Guidelines</a>
+      <a href="#register">Register</a>
+    </nav>
+
+    <main>
+      <section class="card" id="about">
+        <h2>About the Challenge</h2>
+        <p class="intro-text">
+          Welcome to CodeSprint, an introductory coding event crafted specifically for first-year computer science 
+          students. Solve real-world logic puzzles, build responsive web layouts, and collaborate with peers in a 
+          beginner-friendly environment.
+        </p>
+
+        <blockquote>
+          Clean code always looks like it was written by someone who cares.
+        </blockquote>
+      </section>
+
+      <section class="card" id="guidelines">
+        <h2>Participation Guidelines</h2>
+        <ul class="rules-list">
+          <li>Open exclusively to first-year B.E. and B.Tech students.</li>
+          <li>Teams may consist of 1 to 3 members from any section.</li>
+          <li>All frontend submissions must use semantic HTML5 and CSS3.</li>
+          <li>Bring your college ID card and laptop to Turing Block Lab 2.</li>
+        </ul>
+      </section>
+
+      <section class="card" id="register">
+        <h2>Quick Registration</h2>
+        <p>
+          Review the problem archive on <a href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub</a> 
+          before locking in your team slot.
+        </p>
+        <button type="button" class="register-btn">Reserve Team Slot</button>
+      </section>
+    </main>
+
+    <footer>
+      <p>&copy; 2026 Department of Computer Science &amp; Engineering</p>
+    </footer>
+  </div>
+
+</body>
+</html>

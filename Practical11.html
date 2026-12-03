@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Profile - Vibhuti Sharma</title>
+  <style>
+    /* =================================================================
+       1. INHERITANCE
+       Typography & color set on <body> inherit down to child elements.
+       Border and padding do NOT inherit unless forced.
+       ================================================================= */
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #2b2d42;
+      background-color: #f4f6f9;
+      line-height: 1.6;
+      margin: 0;
+      padding: 20px;
+    }
+
+    /* =================================================================
+       2. ELEMENT SELECTORS (Specificity: 0, 0, 1)
+       ================================================================= */
+    header {
+      background-color: #1d3557;
+      color: #ffffff;
+      padding: 24px;
+      border-radius: 8px;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      color: #1d3557;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 6px;
+      margin-top: 0;
+    }
+
+    p {
+      color: #4a5568;
+    }
+
+    /* =================================================================
+       3. CLASS SELECTORS (Specificity: 0, 1, 0)
+       ================================================================= */
+    .profile-wrapper {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background-color: #ffffff;
+      padding: 20px 24px;
+      border-radius: 8px;
+      border: 1px solid #dce1e7;
+      margin-bottom: 20px;
+    }
+
+    .badge {
+      display: inline-block;
+      background-color: #e0fbfc;
+      color: #1d3557;
+      padding: 4px 12px;
+      border-radius: 16px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin: 4px 4px 4px 0;
+    }
+
+    /* =================================================================
+       4. ID SELECTORS (Specificity: 1, 0, 0)
+       ================================================================= */
+    #student-name {
+      margin: 0 0 6px 0;
+      font-size: 2rem;
+      letter-spacing: 0.5px;
+    }
+
+    /* =================================================================
+       5. ATTRIBUTE SELECTORS (Specificity: 0, 1, 0)
+       ================================================================= */
+    a[target="_blank"] {
+      color: #d62828;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    a[target="_blank"]:hover {
+      text-decoration: underline;
+    }
+
+    li[data-level="core"] {
+      font-weight: bold;
+      color: #1d3557;
+    }
+
+    /* =================================================================
+       6. COMBINED SELECTORS (Combinators)
+       ================================================================= */
+    /* Descendant Combinator (space) */
+    .bio-section span {
+      background-color: #fff3cd;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    /* Child Combinator (>) */
+    .course-list > li {
+      margin-bottom: 8px;
+    }
+
+    /* Adjacent Sibling Combinator (+) */
+    h2 + p {
+      font-style: italic;
+    }
+
+    /* General Sibling Combinator (~) */
+    .divider ~ p {
+      font-size: 0.95rem;
+    }
+
+    /* =================================================================
+       7. SPECIFICITY DEMONSTRATION
+       ID (#status-note: 1,0,0) overrides Class (.highlight-text: 0,1,0)
+       and Element (p: 0,0,1).
+       ================================================================= */
+    p {
+      color: #333333;
+    }
+
+    .highlight-text {
+      color: #2a9d8f;
+    }
+
+    #status-note {
+      color: #e63946;
+      font-weight: bold;
+    }
+
+    /* Forced Inheritance */
+    .inherit-box {
+      border: 2px dashed #457b9d;
+      padding: 12px;
+      margin-top: 12px;
+    }
+
+    .inherit-box small {
+      border: inherit;
+      display: inline-block;
+      padding: 4px 8px;
+      margin-top: 6px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="profile-wrapper">
+    <!-- Header -->
+    <header>
+      <h1 id="student-name">Vibhuti Sharma</h1>
+      <p style="color: #a8dadc; margin: 0;">First-Year B.E. Computer Science &amp; Engineering &bull; CUIET, Chitkara University</p>
+    </header>
+
+    <!-- About Section -->
+    <section class="card bio-section">
+      <h2>About Me</h2>
+      <p>First-year undergraduate passionate about programming, problem-solving, and modern web development.</p>
+      <p>
+        Currently building foundational projects and learning <span>HTML5, CSS3, C++, and Python</span>.
+      </p>
+      <p id="status-note" class="highlight-text">
+        Status: Open to collaborative coding projects, hackathons, and student developer clubs.
+      </p>
+    </section>
+
+    <!-- Courses & Skills Section -->
+    <section class="card">
+      <h2>First-Year Courses &amp; Technical Skills</h2>
+      <ul class="course-list">
+        <li data-level="core">CS-101: Programming Fundamentals in C &amp; C++</li>
+        <li data-level="core">CS-104: Front-End Web Engineering (HTML5 &amp; CSS3)</li>
+        <li data-level="elective">MA-102: Engineering Mathematics &amp; Discrete Structures</li>
+      </ul>
+
+      <div style="margin-top: 14px;">
+        <span class="badge">HTML5</span>
+        <span class="badge">CSS3</span>
+        <span class="badge">C++</span>
+        <span class="badge">Python</span>
+        <span class="badge">Git</span>
+      </div>
+    </section>
+
+    <!-- Links & Campus Section -->
+    <section class="card">
+      <h2>Connect &amp; Campus Info</h2>
+      <hr class="divider">
+      <p>
+        Based in Chandigarh, India &mdash; studying at Chitkara University Institute of Engineering &amp; Technology.
+      </p>
+      <p>
+        Check out my work on <a href="https://github.com" target="_blank" rel="noopener noreferrer">GitHub</a> or connect with me on
+        <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn</a>.
+      </p>
+
+      <div class="inherit-box">
+        Academic Year: 2026–2030 Batch
+        <br>
+        <small>Department of Computer Science &amp; Engineering</small>
+      </div>
+    </section>
+  </div>
+
+</body>
+</html>

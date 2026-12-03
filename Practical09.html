@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Accessible student portal for campus notices, course registration, and help desk support.">
+  <title>Student Portal</title>
+  <link rel="icon" href="favicon.ico">
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #fafafa;
+      color: #1f1f1f;
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    /* Skip link for keyboard users */
+    .skip-link {
+      position: absolute;
+      top: -40px;
+      left: 16px;
+      background-color: #ffffff;
+      color: #d71920;
+      padding: 8px 14px;
+      font-weight: bold;
+      border: 2px solid #d71920;
+      text-decoration: none;
+      z-index: 100;
+    }
+
+    .skip-link:focus {
+      top: 12px;
+    }
+
+    /* Visible keyboard focus indicator across all interactive controls */
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+      outline: 3px solid #111111;
+      outline-offset: 2px;
+    }
+
+    /* Header & Navigation */
+    header {
+      background-color: #d71920;
+      color: #ffffff;
+      padding: 18px 24px;
+    }
+
+    .header-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand img {
+      width: 40px;
+      height: 40px;
+      background-color: #ffffff;
+      border-radius: 4px;
+      padding: 4px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 22px;
+    }
+
+    nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: bold;
+      padding: 6px 8px;
+      border-radius: 4px;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    /* Main Content */
+    main {
+      max-width: 760px;
+      margin: 32px auto;
+      padding: 0 20px;
+    }
+
+    section {
+      background-color: #ffffff;
+      padding: 24px 28px;
+      margin-bottom: 24px;
+      border-radius: 6px;
+      border: 1px solid #e5e5e5;
+    }
+
+    h2 {
+      color: #b8141a;
+      font-size: 19px;
+      margin-top: 0;
+      margin-bottom: 12px;
+    }
+
+    .banner-img {
+      width: 100%;
+      max-height: 200px;
+      object-fit: cover;
+      border-radius: 4px;
+      margin-bottom: 14px;
+      border: 1px solid #e5e5e5;
+    }
+
+    .simple-list {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    .simple-list li {
+      margin-bottom: 6px;
+    }
+
+    /* Accessible Forms */
+    fieldset {
+      border: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    legend {
+      font-size: 14px;
+      color: #444444;
+      margin-bottom: 10px;
+    }
+
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: bold;
+      margin-top: 14px;
+      margin-bottom: 4px;
+      color: #1f1f1f;
+    }
+
+    .hint {
+      display: block;
+      font-size: 13px;
+      color: #555555;
+      margin-bottom: 6px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #767676;
+      border-radius: 4px;
+      font-size: 15px;
+      background-color: #ffffff;
+      color: #1f1f1f;
+    }
+
+    /* Buttons */
+    .btn-group {
+      margin-top: 18px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 14px;
+      font-weight: bold;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background-color: #d71920;
+      color: #ffffff;
+      border: 1px solid #d71920;
+    }
+
+    .btn-primary:hover {
+      background-color: #b51218;
+    }
+
+    .btn-secondary {
+      background-color: #ffffff;
+      color: #b8141a;
+      border: 1px solid #b8141a;
+    }
+
+    .btn-secondary:hover {
+      background-color: #fff5f5;
+    }
+
+    /* Live Feedback Message */
+    .feedback {
+      display: none;
+      margin-top: 14px;
+      padding: 10px 14px;
+      background-color: #fff5f5;
+      border-left: 4px solid #d71920;
+      color: #1f1f1f;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    footer {
+      text-align: center;
+      color: #4a4a4a;
+      font-size: 13px;
+      padding: 24px 16px;
+      border-top: 1px solid #e5e5e5;
+      background-color: #ffffff;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Skip Navigation Link -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Header & Navigation -->
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <img src="college-logo.webp" alt="Chitkara College emblem">
+        <h1>Student Portal</h1>
+      </div>
+
+      <nav aria-label="Primary Navigation">
+        <ul>
+          <li><a href="#notices">Notices</a></li>
+          <li><a href="#courses">Courses</a></li>
+          <li><a href="#registration">Registration</a></li>
+          <li><a href="#helpdesk">Help Desk</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content Landmark -->
+  <main id="main-content" tabindex="-1">
+
+    <!-- Notices Section -->
+    <section id="notices" aria-labelledby="notices-heading">
+      <h2 id="notices-heading">Campus Notices</h2>
+      <img src="page-banner.jpg" alt="Students studying together in the college library" class="banner-img">
+      <p><strong>Semester Registration:</strong> Open until Friday, 5:00 PM.</p>
+      <p><strong>Library Hours:</strong> Monday to Saturday, 8:00 AM – 8:00 PM.</p>
+      <div class="btn-group">
+        <button type="button" class="btn-secondary" onclick="showMessage('notice-msg', 'All campus notices are up to date.')">
+          Check for Updates
+        </button>
+      </div>
+      <p id="notice-msg" class="feedback" role="status" aria-live="polite"></p>
+    </section>
+
+    <!-- Courses Section -->
+    <section id="courses" aria-labelledby="courses-heading">
+      <h2 id="courses-heading">Available Courses</h2>
+      <ul class="simple-list">
+        <li>B.E. Computer Science &amp; Engineering</li>
+        <li>B.E. Electronics &amp; Communication</li>
+        <li>Bachelor of Business Administration (BBA)</li>
+        <li>Bachelor of Commerce (B.Com)</li>
+      </ul>
+    </section>
+
+    <!-- Course Registration Section -->
+    <section id="registration" aria-labelledby="registration-heading">
+      <h2 id="registration-heading">Course Registration</h2>
+      <form onsubmit="handleSubmit(event, 'reg-msg', 'Your course registration has been submitted.')">
+        <fieldset>
+          <legend>All fields marked with * are required.</legend>
+
+          <label for="student-name">Full Name *</label>
+          <span id="name-hint" class="hint">Enter your name as it appears on your college ID card.</span>
+          <input type="text" id="student-name" name="student_name" aria-describedby="name-hint" required>
+
+          <label for="student-email">College Email Address *</label>
+          <span id="email-hint" class="hint">Example: name@college.edu.in</span>
+          <input type="email" id="student-email" name="student_email" aria-describedby="email-hint" required>
+
+          <label for="course-select">Select Course *</label>
+          <select id="course-select" name="course" required>
+            <option value="">-- Choose a course --</option>
+            <option value="cse">B.E. Computer Science</option>
+            <option value="ece">B.E. Electronics</option>
+            <option value="bba">BBA</option>
+            <option value="bcom">B.Com</option>
+          </select>
+
+          <div class="btn-group">
+            <button type="submit" class="btn-primary">Submit Registration</button>
+            <button type="reset" class="btn-secondary" onclick="hideMessage('reg-msg')">Clear Form</button>
+          </div>
+        </fieldset>
+
+        <p id="reg-msg" class="feedback" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <!-- Student Help Desk Section -->
+    <section id="helpdesk" aria-labelledby="helpdesk-heading">
+      <h2 id="helpdesk-heading">Student Help Desk</h2>
+      <form onsubmit="handleSubmit(event, 'help-msg', 'Your query has been sent to the student help desk.')">
+        <fieldset>
+          <legend>Send a question to student support. All fields are required.</legend>
+
+          <label for="query-topic">Support Topic *</label>
+          <select id="query-topic" name="topic" required>
+            <option value="">-- Select a topic --</option>
+            <option value="admission">Admission &amp; Fees</option>
+            <option value="exam">Exams &amp; Results</option>
+            <option value="hostel">Hostel &amp; Transport</option>
+          </select>
+
+          <label for="query-text">Your Message *</label>
+          <span id="msg-hint" class="hint">Include your roll number and a brief description of your issue.</span>
+          <textarea id="query-text" name="message" rows="3" aria-describedby="msg-hint" required></textarea>
+
+          <div class="btn-group">
+            <button type="submit" class="btn-primary">Send Query</button>
+            <button type="reset" class="btn-secondary" onclick="hideMessage('help-msg')">Clear Form</button>
+          </div>
+        </fieldset>
+
+        <p id="help-msg" class="feedback" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- Footer Landmark -->
+  <footer>
+    <p>College Student Portal &bull; Accessible Web Design</p>
+  </footer>
+
+  <script>
+    function showMessage(id, text) {
+      var box = document.getElementById(id);
+      box.textContent = text;
+      box.style.display = "block";
+      box.focus();
+    }
+
+    function hideMessage(id) {
+      var box = document.getElementById(id);
+      box.style.display = "none";
+      box.textContent = "";
+    }
+
+    function handleSubmit(event, msgId, text) {
+      event.preventDefault();
+      showMessage(msgId, text);
+      event.target.reset();
+    }
+  </script>
+
+</body>
+</html>

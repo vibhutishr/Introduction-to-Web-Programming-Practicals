@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>College Registration Portal</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #ffffff;
+      color: #222222;
+      margin: 20px;
+    }
+
+    .container {
+      max-width: 500px;
+      margin: auto;
+      border: 2px solid #d71920;
+      padding: 20px;
+      background-color: #ffffff;
+    }
+
+    h2 {
+      background-color: #d71920;
+      color: #ffffff;
+      padding: 12px;
+      margin: -20px -20px 20px -20px;
+      text-align: center;
+    }
+
+    label {
+      display: block;
+      margin-top: 12px;
+      margin-bottom: 4px;
+      font-weight: bold;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="number"],
+    input[type="password"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #d71920;
+      box-sizing: border-box;
+    }
+
+    input:invalid,
+    select:invalid,
+    textarea:invalid {
+      border-color: #b00020;
+    }
+
+    .inline-label {
+      display: inline;
+      font-weight: normal;
+      margin-right: 12px;
+    }
+
+    input[type="radio"],
+    input[type="checkbox"] {
+      accent-color: #d71920;
+    }
+
+    .buttons {
+      margin-top: 20px;
+    }
+
+    button {
+      padding: 10px 18px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    button[type="submit"] {
+      background-color: #d71920;
+      color: #ffffff;
+      border: 1px solid #d71920;
+    }
+
+    button[type="reset"] {
+      background-color: #ffffff;
+      color: #d71920;
+      border: 1px solid #d71920;
+      margin-left: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>Student Registration Form</h2>
+
+    <form action="#" method="post">
+      <!-- Text fields -->
+      <label for="name">Full Name:</label>
+      <input
+        type="text"
+        id="name"
+        name="name"
+        minlength="3"
+        maxlength="60"
+        pattern="[A-Za-z ]+"
+        title="Enter 3 to 60 letters and spaces only"
+        required
+      >
+
+      <label for="roll">Roll Number:</label>
+      <input
+        type="text"
+        id="roll"
+        name="roll"
+        minlength="5"
+        maxlength="15"
+        pattern="[A-Za-z0-9]+"
+        title="Enter 5 to 15 letters or numbers without spaces"
+        required
+      >
+
+      <label for="email">Email:</label>
+      <input
+        type="email"
+        id="email"
+        name="email"
+        maxlength="100"
+        required
+      >
+
+      <label for="phone">Mobile Number:</label>
+      <input
+        type="tel"
+        id="phone"
+        name="phone"
+        pattern="[0-9]{10}"
+        minlength="10"
+        maxlength="10"
+        title="Enter a valid 10-digit mobile number"
+        required
+      >
+
+      <label for="age">Age:</label>
+      <input
+        type="number"
+        id="age"
+        name="age"
+        min="16"
+        max="60"
+        required
+      >
+
+      <!-- Password field -->
+      <label for="password">Password:</label>
+      <input
+        type="password"
+        id="password"
+        name="password"
+        minlength="8"
+        maxlength="32"
+        pattern="(?=.*[A-Za-z])(?=.*[0-9]).{8,32}"
+        title="8 to 32 characters with at least one letter and one number"
+        required
+      >
+
+      <!-- Radio buttons -->
+      <label>Gender:</label>
+      <input type="radio" id="male" name="gender" value="male" required>
+      <label for="male" class="inline-label">Male</label>
+
+      <input type="radio" id="female" name="gender" value="female">
+      <label for="female" class="inline-label">Female</label>
+
+      <input type="radio" id="other" name="gender" value="other">
+      <label for="other" class="inline-label">Other</label>
+
+      <!-- Dropdown list -->
+      <label for="course">Course:</label>
+      <select id="course" name="course" required>
+        <option value="">-- Select Course --</option>
+        <option value="cse">B.E. Computer Science</option>
+        <option value="ece">B.E. Electronics</option>
+        <option value="bba">BBA</option>
+        <option value="bcom">B.Com</option>
+      </select>
+
+      <!-- Checkboxes -->
+      <label>Facilities Needed:</label>
+      <input type="checkbox" id="hostel" name="facilities" value="hostel">
+      <label for="hostel" class="inline-label">Hostel</label>
+
+      <input type="checkbox" id="transport" name="facilities" value="transport">
+      <label for="transport" class="inline-label">Bus Transport</label>
+
+      <input type="checkbox" id="library" name="facilities" value="library">
+      <label for="library" class="inline-label">Library</label>
+
+      <!-- Text area -->
+      <label for="address">Address:</label>
+      <textarea
+        id="address"
+        name="address"
+        rows="3"
+        minlength="10"
+        maxlength="250"
+        required
+      ></textarea>
+
+      <!-- Buttons -->
+      <div class="buttons">
+        <button type="submit">Submit</button>
+        <button type="reset">Reset</button>
+      </div>
+    </form>
+  </div>
+
+</body>
+</html>

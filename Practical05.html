@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>College Registration Portal</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #ffffff;
+            color: #222222;
+            margin: 20px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: auto;
+            border: 2px solid #d71920;
+            padding: 20px;
+            background-color: #ffffff;
+        }
+
+        h2 {
+            background-color: #d71920;
+            color: #ffffff;
+            padding: 12px;
+            margin: -20px -20px 20px -20px;
+            text-align: center;
+        }
+
+        label {
+            display: block;
+            margin-top: 12px;
+            margin-bottom: 4px;
+            font-weight: bold;
+        }
+
+        input[type="text"],
+        input[type="password"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #d71920;
+            box-sizing: border-box;
+        }
+
+        .inline-label {
+            display: inline;
+            font-weight: normal;
+            margin-right: 12px;
+        }
+
+        input[type="radio"],
+        input[type="checkbox"] {
+            accent-color: #d71920;
+        }
+
+        .buttons {
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 10px 18px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        button[type="submit"] {
+            background-color: #d71920;
+            color: #ffffff;
+            border: 1px solid #d71920;
+        }
+
+        button[type="reset"] {
+            background-color: #ffffff;
+            color: #d71920;
+            border: 1px solid #d71920;
+            margin-left: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h2>Student Registration Form</h2>
+
+        <form action="#" method="post">
+            <!-- Text fields -->
+            <label for="name">Full Name:</label>
+            <input type="text" id="name" name="name" required>
+
+            <label for="roll">Roll Number / Email:</label>
+            <input type="text" id="roll" name="roll" required>
+
+            <!-- Password field -->
+            <label for="password">Password:</label>
+            <input type="password" id="password" name="password" required>
+
+            <!-- Radio buttons -->
+            <label>Gender:</label>
+            <input type="radio" id="male" name="gender" value="male">
+            <label for="male" class="inline-label">Male</label>
+
+            <input type="radio" id="female" name="gender" value="female">
+            <label for="female" class="inline-label">Female</label>
+
+            <input type="radio" id="other" name="gender" value="other">
+            <label for="other" class="inline-label">Other</label>
+
+            <!-- Dropdown list -->
+            <label for="course">Course:</label>
+            <select id="course" name="course">
+                <option value="cse">B.E. Computer Science</option>
+                <option value="ece">B.E. Electronics</option>
+                <option value="bba">BBA</option>
+                <option value="bcom">B.Com</option>
+            </select>
+
+            <!-- Checkboxes -->
+            <label>Facilities Needed:</label>
+            <input type="checkbox" id="hostel" name="facilities" value="hostel">
+            <label for="hostel" class="inline-label">Hostel</label>
+
+            <input type="checkbox" id="transport" name="facilities" value="transport">
+            <label for="transport" class="inline-label">Bus Transport</label>
+
+            <input type="checkbox" id="library" name="facilities" value="library">
+            <label for="library" class="inline-label">Library</label>
+
+            <!-- Text area -->
+            <label for="address">Address:</label>
+            <textarea id="address" name="address" rows="3"></textarea>
+
+            <!-- Buttons -->
+            <div class="buttons">
+                <button type="submit">Submit</button>
+                <button type="reset">Reset</button>
+            </div>
+        </form>
+    </div>
+
+</body>
+
+</html>

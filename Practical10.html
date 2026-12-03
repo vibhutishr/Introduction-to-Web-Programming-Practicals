@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CSS Styling &amp; Typography Showcase</title>
+
+  <!-- 1. EXTERNAL CSS -->
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- 2. INTERNAL CSS -->
+  <style>
+    /* Attribute Selector: targets elements with a title attribute */
+    span[title] {
+      border-bottom: 2px dotted #e84118;
+      cursor: help;
+      font-weight: bold;
+    }
+
+    /* Group Selector: styles multiple classes together */
+    .badge-external,
+    .badge-internal,
+    .badge-inline {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 2px 8px;
+      border-radius: 12px;
+      margin-bottom: 0.5rem;
+    }
+
+    .badge-external {
+      background-color: #dcdde1;
+      color: #192a56;
+    }
+
+    .badge-internal {
+      background-color: #fbc531;
+      color: #2f3640;
+    }
+
+    .badge-inline {
+      background-color: #e84118;
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Styled via External CSS (#main-header) -->
+  <header id="main-header">
+    <h1>CSS Styling &amp; Typography</h1>
+    <p style="font-size: 1rem; opacity: 0.9;">Demonstrating External, Internal, and Inline Stylesheets</p>
+  </header>
+
+  <main class="container">
+
+    <!-- Section 1: External CSS Demo -->
+    <section class="card">
+      <span class="badge-external">External CSS</span>
+      <h2>Layout, Colors &amp; Units</h2>
+      <p class="lead-text">
+        This page's layout, spacing, and color palette are powered by an external <code>styles.css</code> file.
+      </p>
+      <p>
+        It combines relative units like <strong>rem</strong> and <strong>%</strong> with fixed units like <strong>px</strong>, 
+        and demonstrates <strong>HEX</strong>, <strong>RGB</strong>, <strong>RGBA</strong>, and <strong>HSL</strong> color values.
+      </p>
+    </section>
+
+    <!-- Section 2: Internal CSS Demo -->
+    <section class="card">
+      <span class="badge-internal">Internal CSS</span>
+      <h2>Selectors &amp; Typography</h2>
+      <p class="quote-box">
+        “Good typography is invisible; bad typography is everywhere.” — Using font families, line-height, 
+        letter-spacing, and text indentation makes content effortless to read.
+      </p>
+      <p style="margin-top: 0.75rem;">
+        Hover over <span title="Styled using an internal CSS attribute selector: span[title]">this dotted term</span> 
+        to see an internal CSS rule in action.
+      </p>
+    </section>
+
+    <!-- Section 3: Inline CSS Demo -->
+    <!-- 3. INLINE CSS applied directly to the section and paragraph -->
+    <section class="card" style="border-left-color: #e84118; background-color: #fffaf9;">
+      <span class="badge-inline">Inline CSS</span>
+      <h2 style="color: #c23616;">Direct Element Overrides</h2>
+      <p style="color: #2f3640; word-spacing: 2px;">
+        Inline styles are written directly inside an HTML tag's <code>style</code> attribute. Because inline CSS has 
+        higher specificity than internal or external rules, this card's border and heading color override the defaults.
+      </p>
+      <a href="#main-header" class="btn-link">Back to Top &uarr;</a>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Web Design Lab &bull; HTML5 &amp; CSS3 Demonstration</p>
+  </footer>
+
+</body>
+</html>
